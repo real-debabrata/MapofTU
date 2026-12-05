@@ -35,8 +35,8 @@
     { "id": 5501, "building": 106, "floor": 0, "room": "G-01", "name": "Statistics Computing Lab", "type": "Laboratory", "capacity": 30, "department": "Department of Mathematics", "facilities": ["Computers", "R & Python Setup"], "nearby": [] },
     { "id": 5502, "building": 106, "floor": 1, "room": "F-101", "name": "Classroom - Mathematics", "type": "Classroom", "capacity": 55, "department": "Department of Mathematics", "facilities": ["Projector"], "nearby": [] },
 
-    { "id": 5601, "building": 107, "floor": 0, "room": "G-01", "name": "Moot Court Hall", "type": "Seminar Hall", "capacity": 90, "department": "Department of Law", "facilities": ["Judge's Bench", "AV System"], "nearby": [] },
-    { "id": 5602, "building": 107, "floor": 1, "room": "F-101", "name": "Legal Aid Clinic", "type": "Office", "capacity": 10, "department": "Department of Law", "facilities": ["Consultation Desks"], "nearby": [] },
+    { "id": 5601, "building": 102, "floor": 0, "room": "G-01", "name": "Moot Court Hall", "type": "Seminar Hall", "capacity": 90, "department": "Department of Law", "facilities": ["Judge's Bench", "AV System"], "nearby": [] },
+    { "id": 5602, "building": 102, "floor": 1, "room": "F-101", "name": "Legal Aid Clinic", "type": "Office", "capacity": 10, "department": "Department of Law", "facilities": ["Consultation Desks"], "nearby": [] },
 
     { "id": 5701, "building": 108, "floor": 0, "room": "G-01", "name": "Registrar's Office", "type": "Office", "capacity": 8, "department": "Administration", "facilities": ["Reception"], "nearby": ["G-02"] },
     { "id": 5702, "building": 108, "floor": 0, "room": "G-02", "name": "Student Help Desk", "type": "Help Desk", "capacity": 4, "department": "Administration", "facilities": ["Enquiry Counter"], "nearby": ["G-01"] },

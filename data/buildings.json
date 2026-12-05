@@ -38,7 +38,7 @@
     },
     {
       "id": 102,
-      "name": "Department of Business Management,LAW",
+      "name": "Department of Business Management & Law",
       "buildingNumber": "B-02",
       "category": "academic",
       "coordinates": [
@@ -418,7 +418,7 @@
         "Department of Tourism"
       ],
       "image": "",
-      "description": "",
+      "description": "Houses the Departments of Commerce, Fine Arts, Kokborok and Tourism.",
       "hours": "8:00 AM - 8:00 PM (Mon-Fri)",
       "accessibility": "Only staircase available",
       "emergencyContact": "Na",
