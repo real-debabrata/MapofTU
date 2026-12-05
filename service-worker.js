@@ -1,14 +1,14 @@
 /**
  * service-worker.js
  * ----------------------------------------------------------------------
- * A deliberately small offline cache: precache the app shell + data on
- * install, then serve from cache first and fall back to network. This
- * is enough to make the map installable and usable with no connection
- * once a person has visited it, without any server-side involvement —
- * it works as-is on GitHub Pages.
+ * Small offline cache: precache the app shell + data on install, then
+ * serve NETWORK-FIRST with a cache fallback. Network-first (rather than
+ * cache-first) means that when you update data/*.json or a script, visitors
+ * get the new version on their next load while still working offline once
+ * they've visited. Works as-is on GitHub Pages.
  * ----------------------------------------------------------------------
  */
-const CACHE_NAME = 'tu-campus-map-v3'; // bumped: MapLibre GL + GSAP + Turf + Fuse + Font Awesome
+const CACHE_NAME = 'tu-campus-map-v4'; // bumped: network-first strategy, scenery.js + boundary.geojson precached
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   './vendor/fontawesome/webfonts/fa-regular-400.woff2',
   './js/helpers.js',
   './js/dataLoader.js',
+  './js/scenery.js',
   './js/map.js',
   './js/routing.js',
   './js/search.js',
@@ -40,6 +41,7 @@ const PRECACHE_URLS = [
   './data/parking.geojson',
   './data/waterbodies.geojson',
   './data/emergency.geojson',
+  './data/boundary.geojson',
   './manifest.json'
 ];
 
@@ -47,10 +49,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => Promise.allSettled(
-        // cache.addAll() is all-or-nothing: one slow/failed request on a
-        // patchy connection would silently abort precaching every other
-        // file too. Adding each file independently means a single miss
-        // doesn't cost the whole offline cache.
+        // cache.addAll() is all-or-nothing: one failed request would abort
+        // precaching every other file. Adding each independently means a
+        // single miss doesn't cost the whole offline cache.
         PRECACHE_URLS.map((url) => cache.add(url).catch((err) => {
           console.warn('Precache failed for', url, err);
         }))
@@ -74,15 +75,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
-        .then((response) => {
+    fetch(event.request)
+      .then((response) => {
+        // Only cache good responses (don't store 404s/500s over a good copy).
+        if (response && response.ok) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
